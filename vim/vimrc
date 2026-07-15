@@ -1,0 +1,14 @@
+" Minimal vimrc: keep Debian/vim upstream defaults, add a few QoL settings.
+" Creating any ~/.vimrc disables $VIMRUNTIME/defaults.vim, so re-source it.
+unlet! skip_defaults_vim
+if filereadable(expand("$VIMRUNTIME/defaults.vim"))
+  source $VIMRUNTIME/defaults.vim
+endif
+
+set mouse=a
+if has('termguicolors')
+  set termguicolors          " truecolor, matches tmux setup
+endif
+set ignorecase smartcase     " case-insensitive search unless caps used
+set expandtab shiftwidth=4 softtabstop=4
+set hidden                   " switch buffers without saving first
