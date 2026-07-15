@@ -80,8 +80,9 @@ if [[ $WITH_NVIM -eq 1 ]] && ! command -v nvim >/dev/null 2>&1; then
             ln -sf "$HOME/.local/opt/nvim/bin/nvim" "$HOME/.local/bin/nvim"
             case ":$PATH:" in
                 *":$HOME/.local/bin:"*) ;;
-                *) warn "~/.local/bin is not on PATH" ;;
+                *) warn "~/.local/bin is not on PATH (add it to your shell rc)" ;;
             esac
+            export PATH="$HOME/.local/bin:$PATH"   # so the restore step below finds nvim
         else
             warn "neovim download failed (old glibc? try the appimage — see README)"
         fi
